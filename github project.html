@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Finance Champion</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #0b0d13;
+      color: #f4f6fa;
+      font-family: 'Quicksand', 'Montserrat', Arial, sans-serif;
+      transition: background 0.4s;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: linear-gradient(90deg, #1f2234, #232d4d, #0b0d13 60%);
+      padding: 26px 5vw 15px 5vw;
+      border-bottom: 2px solid #232d4d;
+      box-shadow: 0 2px 16px #1f223465;
+    }
+    .avatar {
+      background: #383f60;
+      border-radius: 50%;
+      padding: 19px;
+      height: 68px;
+      width: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      color: #ffd700;
+    }
+    header h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+    header .desc {
+      font-size: 1.13rem;
+      color: #8efbaa;
+      font-family: 'Montserrat', Arial;
+      margin-left: auto;
+      margin-right: 2vw;
+      text-shadow: 0 1px 8px #41c187;
+    }
+    .dashboard {
+      max-width: 1100px;
+      margin: 38px auto 0 auto;
+      background: #171928;
+      border-radius: 16px;
+      padding: 33px 48px 14px 48px;
+      box-shadow: 0 5px 40px #232d4df0;
+      position: relative;
+      z-index: 2;
+    }
+    .gamification {
+      display: flex;
+      align-items:center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #252d49 65%, #383c66 100%);
+      border-radius: 10px;
+      padding: 17px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 9px #ffd70054;
+    }
+    .gamification .badges {
+      display: flex;
+      gap: 18px;
+    }
+    .badge {
+      padding: 9px 20px;
+      border-radius: 22px;
+      background: #ffd700c7;
+      font-weight: 700;
+      color: #232d4d;
+      font-size: 1.11rem;
+      box-shadow: 0 2px 10px #ffd70032;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gamification .score {
+      font-size: 1.22rem;
+      background: #2ae084e6;
+      color: #111;
+      padding: 9px 16px;
+      border-radius: 17px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #41c18774;
+    }
+    .dashboard-tools {
+      display: flex;
+      gap: 30px;
+      margin-top: 15px;
+    }
+    .left-main {
+      flex: 2;
+      min-width: 320px;
+    }
+    .right-main {
+      flex: 1.2;
+      min-width: 256px;
+    }
+    .goal-box {
+      background: linear-gradient(90deg, #202b45 80%, #1a243c 100%);
+      border-radius: 9px;
+      box-shadow: 0 2px 8px #41c18744;
+      margin-bottom: 19px;
+      padding: 19px 19px 17px 19px;
+    }
+    .goal-box h2 {
+      color: #69e2ff;
+      font-size: 1.2rem;
+      margin-top:0;
+      font-weight: 700;
+    }
+    .goal-box .goal-list {
+      margin: 7px 0 0 0;
+      padding: 0;
+      list-style-type: none;
+    }
+    .goal-list li {
+      background: #232d4d99;
+      margin-bottom: 7px;
+      padding: 11px 18px;
+      border-radius: 6px;
+      font-size: 1.01rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .goal-list li input[type="text"] {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      width: 230px;
+    }
+    .goal-list .goal-edit, .goal-list .goal-delete {
+      color: #e9a315;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.13rem;
+      margin-left: 8px;
+    }
+    .goal-list .goal-edit:focus {
+      outline: none;
+    }
+    .goal-list .goal-progress {
+      flex: 1;
+      margin-left: 20px;
+      margin-right: 10px;
+    }
+    .add-goal-btn {
+      margin-top: 10px;
+      background: #207f8a;
+      color: #f4f6fa;
+      border: none;
+      padding: 7px 19px;
+      border-radius: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1.01rem;
+      box-shadow: 0 2px 8px #207f8a58;
+    }
+    .add-goal-btn:hover { background: #41c187; color: #1b2330;}
+    .chart-panel {
+      background: #20263a;
+      border-radius: 9px;
+      box-shadow: 0 2px 14px #207f8a48;
+      margin-bottom: 17px;
+      padding: 22px 18px 18px 18px;
+    }
+    .chart-panel h2 {
+      color: #ffd700;
+      font-size: 1.2rem;
+      margin-top:0;
+      margin-bottom: 6px;
+    }
+    .fake-chart-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(#5edb97 78%, #ffd700 0 92%, #36374e 92%);
+      margin:12px 0 0 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:21px;
+      color: #232d4d;
+      box-shadow:0 2px 17px #ffd70035;
+    }
+    .category-bar {
+      width: 97%;
+      margin: 7px auto 0 auto;
+      height: 17px;
+      background: #36374e;
+      border-radius: 17px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 2px 7px #2ae08417;
+    }
+    .category-bar span {
+      display:inline-block;
+      height: 17px;
+      border-radius: 17px;
+      position: absolute;
+      left:0; top:0;
+    }
+    .cb-food { width:38%; background: #41c187;}
+    .cb-trans { left:38%; width:21%; background: #ffd700;}
+    .cb-books { left:59%; width:17%; background: #69e2ff;}
+    .cb-ent { left:76%; width:16%; background: #e967d8;}
+    .editable {
+      outline: 1px dashed #ffd700;
+      background: #0b0d13;
+      padding: 2px 4px;
+      border-radius: 4px;
+      color: #ffcc70;
+      cursor: pointer;
+    }
+    .quick-tools {
+      background: #1f2234;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #207f8a44;
+      padding: 19px 14px 14px 14px;
+      margin-bottom: 17px;
+    }
+    .quick-tools h2 {
+      color: #41c187;
+      margin-top: 0;
+      font-size:1.1rem;
+    }
+    .quick-btn-row {
+      display: flex;
+      gap: 13px;
+    }
+    .quick-btn {
+      background: #ffd700;
+      color: #232d4d;
+      font-weight: bold;
+      border: none;
+      border-radius: 16px;
+      padding: 8px 20px;
+      font-size: 1rem;
+      box-shadow: 0 2px 9px #ffd70032;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quick-btn:hover {
+      background: #e967d8; color: #fff;
+    }
+    .notification-bar{
+      background: #e967d866;
+      border-radius: 9px;
+      color: #fff;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1.07rem;
+      box-shadow: 0 2px 8px #e967d863;
+    }
+    .chatbot-panel {
+      background: #232d4dec;
+      margin-bottom: 17px;
+      border-radius: 10px;
+      padding: 19px 14px 16px 14px;
+      box-shadow: 0 2px 16px #ffd70034;
+      font-family:'Montserrat';
+      color: #ffd700;
+    }
+    .chatbot-panel h2 { color: #ffd700;margin-top:0; }
+    .chatbot-response {
+      margin-top: 9px;
+      background: #1f2234b3;
+      color: #41c187;
+      padding: 13px 16px;
+      font-size: 1.05rem;
+      border-radius: 7px;
+      box-shadow: 0 2px 8px #41c18744;
+    }
+    .community-panel {
+      background: #232d4d;
+      border-radius: 10px;
+      padding: 17px 16px;
+      font-family: 'Montserrat';
+      margin-bottom: 15px;
+      color: #f4eefa;
+    }
+    .community-panel h2{
+      color: #69e2ff;
+      margin-top: 0;
+    }
+    .leaderboard-row {
+      display: flex;
+      gap: 12px;
+      margin-top:7px;
+    }
+    .leaderboard-user {
+      background: #1f2234;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 1.09rem;
+      color: #ffd700;
+      display:flex;align-items:center;gap:7px;
+      font-weight:700;
+    }
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.99rem;
+      color: #b2b7cb;
+      background: #171928;
+      padding: 22px 0 17px 0;
+      border-radius: 18px 18px 0 0;
+    }
+    @media (max-width:830px){
+      .dashboard-tools{
+        flex-direction:column;
+      }
+      .dashboard{
+        padding: 22px 5vw;
+      }
+    }
+    @media (max-width:440px){
+      header h1{font-size:1.35rem;}
+      .dashboard{padding:6px 2vw;}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="avatar" title="Your Avatar">
+    <i class="ri-graduation-cap-line"></i>
+  </div>
+  <h1>Student Finance Champion</h1>
+  <span class="desc">Gamified, AI-enhanced budgeting for Indian students! <i class="ri-india-fill"></i></span>
+</header>
+<div class="dashboard">
+  <div class="gamification">
+    <div class="badges">
+      <span class="badge"><i class="ri-medal-2-fill"></i> Saver Streak</span>
+      <span class="badge"><i class="ri-trophy-fill"></i> Budget Master</span>
+      <span class="badge"><i class="ri-award-fill"></i> Goal Achiever</span>
+    </div>
+    <span class="score" title="Points">Points: 890</span>
+  </div>
+  
+  <div class="notification-bar">
+    <i class="ri-notification-3-fill"></i>
+    <span>Goal Achieved! Saved <span style="color:#ffd700">₹4,000</span> for your Laptop dream. <i class="ri-star-s-fill"></i></span>
+  </div>
+  
+  <div class="dashboard-tools">
+    <div class="left-main">
+      <div class="goal-box">
+        <h2>🎯 Financial Goals <button class="add-goal-btn" onclick="addGoal()">+ Add Goal</button></h2>
+        <ul class="goal-list" id="goalList">
+          <li>
+            <input type="text" value="Laptop" readonly>
+            <span class="currency">₹</span> <span contenteditable="true" class="editable">40,000</span>
+            <div class="goal-progress" style="background:#36374e;height:11px;border-radius:7px;width:120px;">
+              <span style="background:#41c187;width:40%;height:11px;display:inline-block;border-radius:7px;"></span>
+            </div>
+            <button class="goal-edit" onclick="editGoal(this)" title="Edit"><i class="ri-edit-2-line"></i></button>
+            <button class="goal-delete" onclick="deleteGoal(this)" title="Delete"><i class="ri-delete-bin-6-line"></i></button>
+          </li>
+          <li>
+            <input type="text" value="Dream Bike" readonly>
+            <span class="currency">₹</span> <span contenteditable="true" class="editable">65,000</span>
+            <div class="goal-progress" style="background:#36374e;height:11px;border-radius:7px;width:120px;">
+              <span style="background:#ffd700;width:20%;height:11px;display:inline-block;border-radius:7px;"></span>
+            </div>
+            <button class="goal-edit" onclick="editGoal(this)" title="Edit"><i class="ri-edit-2-line"></i></button>
+            <button class="goal-delete" onclick="deleteGoal(this)" title="Delete"><i class="ri-delete-bin-6-line"></i></button>
+          </li>
+          <li>
+            <input type="text" value="Trip Goa" readonly>
+            <span class="currency">₹</span> <span contenteditable="true" class="editable">7,500</span>
+            <div class="goal-progress" style="background:#36374e;height:11px;border-radius:7px;width:120px;">
+              <span style="background:#e967d8;width:87%;height:11px;display:inline-block;border-radius:7px;"></span>
+            </div>
+            <button class="goal-edit" onclick="editGoal(this)" title="Edit"><i class="ri-edit-2-line"></i></button>
+            <button class="goal-delete" onclick="deleteGoal(this)" title="Delete"><i class="ri-delete-bin-6-line"></i></button>
+          </li>
+        </ul>
+      </div>
+      <div class="chart-panel">
+        <h2>Monthly Spend Breakdown</h2>
+        <div class="fake-chart-circle">₹12k<br><span style="font-size:13px;color:#e967d8;">This Month</span></div>
+        <div class="category-bar">
+          <span class="cb-food"></span>
+          <span class="cb-trans"></span>
+          <span class="cb-books"></span>
+          <span class="cb-ent"></span>
+        </div>
+        <div style="margin-top:11px;font-size:0.97rem;">
+          Food 38% <span style="color:#ffd700;">|</span> Transport 21% <span style="color:#ffd700;">|</span> Books 17% <span style="color:#69e2ff;">|</span> Entertainment 16%
+        </div>
+      </div>
+      <div class="quick-tools">
+        <h2>Quick Finance Tools</h2>
+        <div class="quick-btn-row">
+          <button class="quick-btn">EMI Calculator</button>
+          <button class="quick-btn">Currency Converter</button>
+          <button class="quick-btn">Credit Score Estimator</button>
+        </div>
+      </div>
+    </div>
+    <div class="right-main">
+      <div class="chatbot-panel">
+        <h2><i class="ri-chat-smile-2-fill"></i> Finance Buddy AI</h2>
+        <div class="chatbot-response" id="chatbotResponse">
+          Hi Student! <br>
+          Want to save for a <span class="editable" contenteditable="true">new phone</span>? Try skipping delivery food twice next week and earn <span style="color:#ffd700;">Reward Points!</span><br>
+          Need help? Type your question here!
+        </div>
+      </div>
+      <div class="community-panel">
+        <h2>Community & Leaderboard</h2>
+        <div>Mental Support, Tips & Challenges!</div>
+        <div class="leaderboard-row">
+          <div class="leaderboard-user"><i class="ri-user-star-line"></i> Me: ₹15,000</div>
+          <div class="leaderboard-user"><i class="ri-user-3-line"></i> Arun: ₹13,800</div>
+          <div class="leaderboard-user"><i class="ri-user-5-line"></i> Priya: ₹12,700</div>
+        </div>
+        <div style="margin-top:9px;color:#69e2ff;font-size:0.95rem;"><i class="ri-flashlight-fill"></i> Savings Challenge: Save ₹1000 this week for bonus points!</div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  Made for Indian Students | Rupees (₹) | All features are editable for maximum flexibility<br>
+  &copy; 2025 | Student Finance Champion Project
+</footer>
+<script>
+  // Goals Editing Logic Demo (simple for frontend, real app needs backend)
+  function editGoal(btn
+
+
